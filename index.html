@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crunch Roll and Pizza | Sahiwal</title>
+<meta name="description" content="Pizza, burgers, shawarma, pasta and fresh deals in Sahiwal. Order on WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#080808;--panel:#141414;--gold:#FFD21F;--red:#E51C23;--text:#fff;--mute:#b9b9b9;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Outfit,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+section{padding:64px 0}
+h2{font-size:clamp(28px,5vw,44px);color:var(--gold);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px}
+/* announcement marquee */
+.ann{background:var(--red);overflow:hidden;white-space:nowrap;font-weight:800;padding:7px 0}
+.ann div{display:inline-block;animation:marq 22s linear infinite}
+.ann span{margin:0 28px}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(8,8,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid #2a2200}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#080808;z-index:30}
+nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font-family:"Bowlby One",sans-serif;color:var(--gold);font-size:18px;text-decoration:none;margin-right:auto;animation:glowtxt 3s ease-in-out infinite}
+nav a.l{color:var(--text);text-decoration:none;font-weight:600;position:relative}
+nav a.l:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a.l:hover:after{transform:scaleX(1)}
+@keyframes glowtxt{50%{text-shadow:0 0 14px var(--gold)}}
+.cartbtn{position:relative;background:var(--gold);color:#000;border:0;border-radius:999px;padding:8px 16px;font-weight:800}
+.cartbtn.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25) rotate(-6deg)}60%{transform:scale(.95) rotate(4deg)}}
+#cnt{display:inline-block;min-width:20px;background:var(--red);color:#fff;border-radius:99px;padding:0 6px;margin-left:6px;font-size:13px}
+@media(max-width:700px){nav a.l{display:none}}
+/* buttons with shine */
+.btn{position:relative;overflow:hidden;display:inline-block;border:2px solid var(--gold);background:var(--gold);color:#000;font-weight:800;border-radius:12px;padding:12px 22px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.alt{background:transparent;color:var(--gold)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,210,31,.35)}
+.btn:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:140%}}
+/* hero */
+.hero{position:relative;text-align:center;padding:90px 0 80px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2a2000 0,var(--bg) 65%)}
+.hero h1{font-size:clamp(38px,9vw,92px);color:var(--gold);text-shadow:0 0 30px rgba(255,210,31,.35)}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotate(6deg);animation:pop .7s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.hero p{font-size:clamp(16px,2.5vw,22px);margin:18px auto 28px;max-width:560px;opacity:0;animation:fade 1s .9s forwards}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fade 1s 1.2s forwards}
+@keyframes fade{to{opacity:1}}
+.fl{position:absolute;font-size:clamp(36px,7vw,84px);animation:float 6s ease-in-out infinite;filter:drop-shadow(0 10px 14px #000);pointer-events:none}
+@keyframes float{50%{transform:translateY(-26px) rotate(12deg)}}
+.stats{display:flex;justify-content:center;gap:34px;margin-top:40px;flex-wrap:wrap}
+.stats b{display:block;font:400 34px "Bowlby One",sans-serif;color:var(--gold)}
+/* category cards */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.cat{background:var(--panel);border:1px solid #3a3000;border-radius:16px;padding:20px 10px;text-align:center;transition:transform .3s,box-shadow .3s,border-color .3s}
+.cat:hover,.cat.on{transform:translateY(-8px) scale(1.04);border-color:var(--gold);box-shadow:0 0 22px rgba(255,210,31,.4)}
+.cat i{display:block;font-style:normal;font-size:44px;transition:transform .4s}
+.cat:hover i{transform:scale(1.3) rotate(-12deg)}
+/* menu */
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.tools input{flex:1;min-width:200px;background:var(--panel);border:1px solid #3a3000;border-radius:12px;padding:12px 14px;color:#fff;font:inherit;transition:box-shadow .3s}
+.tools input:focus{outline:0;box-shadow:0 0 0 3px rgba(255,210,31,.4)}
+.chip{background:var(--panel);border:1px solid #3a3000;border-radius:99px;padding:9px 16px;font-weight:600;transition:all .25s}
+.chip.on,.chip:hover{background:var(--gold);color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{position:relative;background:var(--panel);border:1px solid #3a3000;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,box-shadow .3s;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.card:hover{transform:translateY(-6px);box-shadow:0 0 26px rgba(255,210,31,.35);border-color:var(--gold)}
+.card .em{font-size:52px;transition:transform .4s}
+.card:hover .em{transform:scale(1.25) rotate(10deg)}
+.card h3{font-size:18px;font-family:Outfit,sans-serif;font-weight:800}
+.card small{color:var(--mute)}
+.price{color:var(--gold);font-weight:800;font-size:22px}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sz{background:#000;border:1px solid #555;border-radius:10px;padding:6px 10px;font-size:13px;transition:all .2s}
+.sz.on{background:var(--gold);color:#000;border-color:var(--gold);transform:scale(1.07)}
+.sz small{display:block;color:inherit;opacity:.8}
+.add{margin-top:auto;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;padding:11px;transition:transform .2s,filter .2s}
+.add:hover{filter:brightness(1.15);transform:scale(1.03)}
+.add:disabled{background:#333;color:#999;cursor:not-allowed}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.empty{color:var(--mute);padding:30px 0}
+/* deals */
+.deals{background:linear-gradient(180deg,var(--bg),#2a0507 40%,var(--bg))}
+.deal{border:2px solid var(--gold);background:#1a0a0a;overflow:hidden;animation:glowbox 2.6s ease-in-out infinite}
+@keyframes glowbox{50%{box-shadow:0 0 22px rgba(255,210,31,.55)}}
+.code{display:inline-block;align-self:flex-start;background:var(--red);font:400 22px "Bowlby One",sans-serif;padding:4px 14px;border-radius:10px;transition:transform .3s}
+.deal:hover .code{transform:rotate(-5deg) scale(1.1)}
+.deal ul{margin:0;padding-left:18px;color:#ddd;font-size:14px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:#000;font-weight:800;transition:transform .15s}
+.qty button:active{transform:scale(.8)}
+/* location */
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.loc div{background:var(--panel);border-left:4px solid var(--gold);border-radius:12px;padding:18px}
+footer{border-top:1px solid #3a3000;padding:34px 0;color:var(--mute);text-align:center}
+footer a{color:var(--gold)}
+/* cart drawer */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+#ov.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#101010;border-left:2px solid var(--gold);z-index:50;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+#dr.on{transform:none}
+.ci{display:grid;grid-template-columns:1fr auto;gap:4px 10px;border-bottom:1px solid #2a2a2a;padding:10px 0;animation:in .35s both}
+.ci.out{animation:out .3s forwards}
+@keyframes out{to{opacity:0;transform:translateX(60px)}}
+#dr input,#dr textarea,#dr select{width:100%;background:#000;border:1px solid #444;border-radius:10px;padding:10px;color:#fff;font:inherit;margin:4px 0}
+.tot{display:flex;justify-content:space-between;font-size:18px;margin:6px 0}
+.tot.g{color:var(--gold);font:400 24px "Bowlby One",sans-serif}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--gold);color:#000;font-weight:800;padding:12px 20px;border-radius:12px;z-index:60;transition:transform .4s cubic-bezier(.2,1.5,.4,1)}
+#toast.on{transform:translate(-50%,0)}
+.dot{position:fixed;width:16px;height:16px;border-radius:50%;background:var(--gold);z-index:70;pointer-events:none;box-shadow:0 0 14px var(--gold)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+#topdown{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:35;width:48px;height:48px;border:2px solid var(--gold);border-radius:50%;background:var(--gold);color:#000;font-size:22px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .25s,transform .25s,box-shadow .25s}
+#topdown.show{opacity:1;pointer-events:auto;transform:none}
+#topdown:hover{box-shadow:0 8px 28px rgba(255,210,31,.45);transform:translateY(-3px)}
+.order-status{display:none;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:10px 12px;border-radius:10px;background:#2a2200;border:1px solid var(--gold)}
+.order-status.pending{border-color:#ff9f1c;background:#2b1d09}
+.order-status.received{border-color:#4caf50;background:#102313}
+#receive{display:none;border:0;border-radius:9px;padding:8px 12px;background:#4caf50;color:#fff;font-weight:800}
+#orders{background:#0d0d0d}
+.order-list{display:grid;gap:14px}
+.order-card{background:var(--panel);border:1px solid #3a3000;border-radius:14px;padding:16px}
+.order-card.received{border-color:#326b39}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.order-status-tag{font-size:13px;font-weight:800;border-radius:99px;padding:4px 9px;background:#ff9f1c;color:#000}
+.order-card.received .order-status-tag{background:#4caf50;color:#fff}
+.order-card pre{white-space:pre-wrap;word-break:break-word;margin:10px 0;color:#ddd;font:400 14px/1.5 Outfit,system-ui,sans-serif}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap}
+.order-actions button{border:0;border-radius:9px;padding:8px 12px;font-weight:800}
+.order-confirm{background:#4caf50;color:#fff}
+.order-delete{background:#333;color:#fff}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.hero h1 span,.hero p,.hero .cta{opacity:1}}
+</style>
+</head>
+<body>
+<div class="ann"><div><span>🍕 Delicious Fast Food — Order Now!</span><span>🍔 Dine-in · Takeaway · Home Delivery</span><span>🍕 Delicious Fast Food — Order Now!</span><span>🍔 Dine-in · Takeaway · Home Delivery</span><span>🍕 Delicious Fast Food — Order Now!</span><span>🍔 Dine-in · Takeaway · Home Delivery</span><span>🍕 Delicious Fast Food — Order Now!</span><span>🍔 Dine-in · Takeaway · Home Delivery</span></div></div>
+<nav><div class="wrap">
+<a class="logo" href="#home">🍕 CRUNCH ROLL &amp; PIZZA</a>
+<a class="l" href="#home">Home</a><a class="l" href="#menu">Menu</a><a class="l" href="#deals">Deals</a><a class="l" href="#orders">Orders</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
+<button class="cartbtn" id="cartbtn" aria-label="Open cart">🛒 Cart<span id="cnt">0</span></button>
+</div></nav>
+
+<header class="hero" id="home">
+<span class="fl" style="left:6%;top:14%">🍕</span><span class="fl" style="right:7%;top:12%;animation-delay:-2s">🍔</span>
+<span class="fl" style="left:12%;bottom:10%;animation-delay:-4s">🌯</span><span class="fl" style="right:12%;bottom:12%;animation-delay:-1s">🍗</span>
+<div class="wrap">
+<h1 id="h1" aria-label="CRUNCH ROLL AND PIZZA"></h1>
+<p>Big Flavours. Fresh Ingredients. Unforgettable Bites.</p>
+<div class="cta"><a class="btn" href="#menu">Explore Menu</a><a class="btn alt" href="https://wa.me/923245727549" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+<div class="stats"><div><b data-n="19">0</b>Super deals</div><div><b data-n="60">0</b>Menu items</div><div><b data-n="3">0</b>Ways to order</div></div>
+</div>
+</header>
+
+<section class="rv"><div class="wrap">
+<h2>Pick your craving</h2><p class="sub">Tap a category to jump straight to it.</p>
+<div class="cats" id="cats"></div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+<h2>Menu</h2><p class="sub">Choose a size where shown, then add to your cart.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search the menu…" aria-label="Search menu"></div>
+<div class="tools" id="chips"></div>
+<div class="grid" id="mgrid"></div>
+</div></section>
+
+<section class="deals" id="deals"><div class="wrap">
+<h2>Super Family Deals</h2><p class="sub">Fixed deal prices, drinks included.</p>
+<div class="grid" id="dgrid"></div>
+</div></section>
+
+<section id="about" class="rv"><div class="wrap">
+<h2>About us</h2>
+<p style="max-width:640px;color:var(--mute)">Crunch Roll and Pizza serves hot pizza, crispy zinger burgers, shawarma, pasta and wings to Sahiwal. Eat with us, take it away, or have it delivered.</p>
+</div></section>
+
+<section id="contact" class="rv"><div class="wrap">
+<h2>Find us</h2>
+<div class="loc">
+<div><b>Address</b><br>Old Harappa Road, Ada Bootipal, Al Rehmat Filling, Sahiwal, Pakistan</div>
+<div><b>Phone / WhatsApp</b><br><a href="tel:03245727549" style="color:var(--gold)">03245727549</a></div>
+<div><b>Services</b><br>Dine-in, takeaway and home delivery</div>
+</div></div></section>
+
+<section id="orders" class="rv"><div class="wrap">
+<h2>Order Inbox</h2>
+<p class="sub">Orders submitted from this device appear here.</p>
+<div id="orderList" class="order-list"></div>
+</div></section>
+
+<footer><div class="wrap">© Crunch Roll and Pizza · <a href="#home">Home</a> · <a href="#menu">Menu</a> · <a href="#deals">Deals</a> · <a href="#contact">Contact</a></div></footer>
+
+<div id="ov"></div>
+<aside id="dr" aria-label="Cart">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:var(--gold);font-size:24px">Your cart</h3><button id="x" class="chip" aria-label="Close cart">✕</button></div>
+<div id="orderStatus" class="order-status" role="status"></div>
+<div id="items"></div>
+<div id="sum"></div>
+<div id="form">
+<input id="nm" placeholder="Your name" autocomplete="name">
+<input id="ph" placeholder="Phone number" inputmode="tel" autocomplete="tel">
+<select id="mode" aria-label="Order type"><option value="Delivery">Delivery</option><option value="Takeaway">Takeaway</option></select>
+<textarea id="ad" rows="2" placeholder="Delivery address"></textarea>
+<textarea id="nt" rows="2" placeholder="Order notes (optional)"></textarea>
+<button class="btn" id="send" style="width:100%;margin-top:8px">Send order on WhatsApp</button>
+</div>
+</aside>
+<div id="toast" role="status"></div>
+<button id="topdown" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+const CONFIG={whatsapp:"923245727549",deliveryCharge:0};
+const fmt=n=>"Rs. "+n.toLocaleString("en-US");
+const SZ=["Small","Medium","Large","Family"];
+const sizes=(p,skip)=>p.map((v,i)=>[SZ[i+(skip||0)],v]);
+const grp=(cat,em,names,p,skip)=>names.map(n=>({n,cat,em,o:sizes(p,skip)}));
+const M=[
+...grp("Pizza","🍕",["Chicken Tikka","Chicken Fajita Pizza","Achari Pizza","Vegi Pizza","Cheese Lover","Tandoori Pizza","Hot & Spicy Pizza"],[530,880,1240,1650]).map(x=>({...x,tag:"Traditional"})),
+...grp("Pizza","🍕",["Crunch Special Pizza","Chicken Supreme","Malai Boti Pizza","Creamy Pizza"],[610,1050,1499,1970]).map(x=>({...x,tag:"Royal"})),
+...grp("Pizza","🍕",["Seekh Kabab Pizza","Stuff Crust Pizza","Lazania Cheese Pizza","Lazania Kabab Pizza","Behari Kabab Pizza"],[699,1160,1620,2150]).map(x=>({...x,tag:"Stuff & Kebab Lovers"})),
+...grp("Pizza","🍕",["Royal Crunch Pizza","Crispy Crunch Pizza","Chicken & Cheese Stuffer","Kabab Lover"],[1430,1899,2450],1).map(x=>({...x,tag:"Crunch Special Treat"})),
+...[["Zinger Burger",340],["Pizza Burger",499],["Zinger Cheese Burger",380],["Zinger Jumbo Burger",550],["Zinger Tower Burger",550],["Chicken Burger",300],["Chicken Cheese Burger",330]].map(([n,p])=>({n,cat:"Burgers",em:"🍔",o:[["",p]]})),
+...[["Chicken Shawarma",230],["Chicken Cheese Shawarma",280],["Crispy Zinger Shawarma",320]].map(([n,p])=>({n,cat:"Shawarma",em:"🌯",o:[["",p]]})),
+{n:"Crunch Macroni Pasta",cat:"Pasta",em:"🍝",o:[["Small",440],["Large",750]]},
+{n:"Crispy Crunch Pasta",cat:"Pasta",em:"🍝",o:[["Small",499],["Large",899]]},
+...[["Small Fries",190],["Medium Fries",250],["Large Fries",310],["Masala Fries",299],["Pizza Fries",499],["Loaded Fries",540]].map(([n,p])=>({n,cat:"Fries",em:"🍟",o:[["",p]]})),
+{n:"Chicken Nuggets",cat:"Chicken",em:"🍗",o:[["5 Pcs",290],["10 Pcs",580]]},
+{n:"Chicken Hot Wings",cat:"Chicken",em:"🍗",o:[["5 Pcs",300],["10 Pcs",600]]},
+{n:"Chicken Crispy (per piece)",cat:"Chicken",em:"🍗",o:[["",299]]},
+{n:"Chicken Paratha",cat:"Chicken",em:"🥙",o:[["",300]]},
+{n:"Chicken Cheese Paratha",cat:"Chicken",em:"🥙",o:[["",340]]},
+{n:"Crispy Zinger Paratha",cat:"Chicken",em:"🥙",o:null},
+...["Tin Drink","Pepsi Drink","Soda Tin Drink","1 Liter Drink","1.5 Liter Drink","500 ML Water","1.5 Liter Water"].map(n=>({n,cat:"Drinks",em:"🥤",o:null,whatsapp:true}))
+];
+const D=[
+["C1","2 Zinger Burgers|500 ml Drink",760],["C2","7 Pcs Hot Wings|7 Pcs Nuggets|500 ml Drink",890],
+["C3","1 Small Pizza|1 Zinger Burger|1 Liter Drink",990],["C4","1 Large Pizza|1.5 Liter Drink",1399],
+["C5","6 Zinger Burgers|1.5 Liter Drink",2060],["C6","1 Large Pizza|5 Pcs Hot Wings|5 Pcs Nuggets|1.5 Liter Drink",1999],
+["C7","1 Medium Pizza|4 Pcs Hot Wings|4 Pcs Nuggets|1 Liter Drink",1380],["C8","2 Large Pizzas|1.5 Liter Drink",2599],
+["C9","1 Medium Pizza|500 ml Drink",999],["C10","2 Medium Pizzas|1.5 Liter Drink",1860],
+["C11","1 Small Pizza|1 Small Pasta|500 ml Drink",1080],["C12","1 Zinger Burger|1 Regular Fries|1 Tin Pack",620],
+["C13","2 Small Pizzas|1 Liter Drink",1190],["C14","1 Large Pizza|1 Medium Pizza|1.5 Liter Drink",2270],
+["C15","1 Large Pizza|2 Zinger Burgers|1.5 Liter Drink",2080],["C16","1 Large Pizza|1 Zinger Burger|1 Chicken Shawarma|1.5 Liter Drink",1900],
+["C17","3 Large Pizzas|2 × 1.5 Liter Drinks",3970],["C18","1 Medium Pizza|2 Zinger Burgers|1 Liter Drink",1650],
+["C19","1 Small Pizza|4 Pcs Wings|2 Pcs Nuggets|500 ml Drink",980],
+["Family Deal","Items to be confirmed with the restaurant",5450]];
+const CATS=[["All","✨"],["Pizza","🍕"],["Burgers","🍔"],["Shawarma","🌯"],["Pasta","🍝"],["Fries","🍟"],["Chicken","🍗"],["Drinks","🥤"]];
+const $=s=>document.querySelector(s);
+let cart=[],cat="All",term="";
+let orderStatus="";
+let orders=[];
+try{orderStatus=localStorage.getItem("crunchOrderStatus")||""}catch(e){}
+try{orders=JSON.parse(localStorage.getItem("crunchOrders")||"[]");if(!Array.isArray(orders))orders=[]}catch(e){orders=[]}
+function setOrderStatus(status){
+orderStatus=status;
+try{
+if(status)localStorage.setItem("crunchOrderStatus",status);
+else localStorage.removeItem("crunchOrderStatus");
+}catch(e){}
+const el=$("#orderStatus");
+el.className="order-status"+(status?" "+status:"");
+el.style.display=status?"flex":"none";
+if(status=="pending")el.innerHTML=`<span><b>Pending</b><br><small>Waiting for restaurant confirmation</small></span><button id="receive" type="button" style="display:block">Receive</button>`;
+else if(status=="received")el.innerHTML=`<span><b>Received</b><br><small>Order confirmed by the restaurant</small></span>`;
+else el.innerHTML="";
+const receive=$("#receive");
+if(receive)receive.onclick=()=>{
+setOrderStatus("");
+const latest=orders.find(o=>o.status=="pending");
+if(latest){latest.status="received";saveOrders()}
+cart=[];
+drawCart();
+open(false);
+toast("Order received and removed from cart");
+};
+}
+/* hero letters */
+let d=0;$("#h1").innerHTML="CRUNCH ROLL AND PIZZA".split(" ").map(w=>"<span style='margin-right:.25em'>"+[...w].map(c=>"<span style='animation-delay:"+(d+=.05)+"s'>"+c+"</span>").join("")+"</span>").join("<br>");
+$("#h1").querySelectorAll("span span").forEach(s=>s.style.cssText+=";");
+/* count up */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+if(t.dataset.n){const n=+t.dataset.n;let i=0;const id=setInterval(()=>{i+=Math.ceil(n/30);if(i>=n){i=n;clearInterval(id)}t.textContent=i+"+"},35)}else t.classList.add("on")}),{threshold:.15});
+document.querySelectorAll("[data-n],.rv").forEach(e=>io.observe(e));
+/* categories + chips */
+$("#cats").innerHTML=CATS.slice(1).map(c=>`<button class="cat" data-c="${c[0]}"><i>${c[1]}</i>${c[0]}</button>`).join("");
+$("#chips").innerHTML=CATS.map(c=>`<button class="chip${c[0]=="All"?" on":""}" data-c="${c[0]}">${c[1]} ${c[0]}</button>`).join("");
+function setCat(c){cat=c;document.querySelectorAll(".chip[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c==c));renderMenu()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;setCat(b.dataset.c);if(b.classList.contains("cat"))$("#menu").scrollIntoView()});
+$("#q").oninput=e=>{term=e.target.value.toLowerCase();renderMenu()};
+/* menu */
+function renderMenu(){
+const list=M.map((m,i)=>({...m,i})).filter(m=>(cat=="All"||m.cat==cat)&&(m.n+" "+(m.tag||"")).toLowerCase().includes(term));
+$("#mgrid").innerHTML=list.length?list.map((m,k)=>{
+let body;
+if(m.whatsapp)body=`<span class="price" style="font-size:16px">Available — order on WhatsApp</span><button class="add" data-drink="${m.n.replace(/"/g,"&quot;")}">Order on WhatsApp</button>`;
+else if(!m.o)body=`<span class="price" style="font-size:16px">Price to be confirmed</span><button class="add" disabled>Unavailable</button>`;
+else if(m.o.length==1)body=`<span class="price">${fmt(m.o[0][1])}</span><button class="add" data-add="${m.i}" data-s="0">Add to cart</button>`;
+else body=`<div class="sizes">${m.o.map((o,j)=>`<button class="sz" data-sz="${j}">${o[0]}<small>${fmt(o[1])}</small></button>`).join("")}</div><button class="add" data-add="${m.i}">Select size</button>`;
+return `<article class="card" data-i="${m.i}" style="animation-delay:${Math.min(k,12)*.04}s"><span class="em">${m.em}</span><h3>${m.n}</h3>${m.tag?`<small>${m.tag}</small>`:""}${body}</article>`}).join(""):`<p class="empty">Nothing matches that search. Try another word.</p>`}
+document.addEventListener("click",e=>{
+const drink=e.target.closest("[data-drink]");
+if(drink){
+const message=`Hi! I would like to order: ${drink.dataset.drink}`;
+window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(message),"_blank");
+return;
+}
+const z=e.target.closest(".sz");
+if(z){const c=z.closest(".card");c.querySelectorAll(".sz").forEach(s=>s.classList.remove("on"));z.classList.add("on");c.querySelector(".add").dataset.s=z.dataset.sz;c.querySelector(".add").textContent="Add to cart · "+fmt(M[c.dataset.i].o[z.dataset.sz][1]);return}
+const a=e.target.closest("[data-add]");
+if(a){const m=M[a.dataset.add];if(a.dataset.s===undefined){const c=a.closest(".card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");toast("Choose a size first");return}
+const o=m.o[a.dataset.s];put("m"+a.dataset.add+"-"+a.dataset.s,m.n,o[0],o[1],1,a)}
+const dd=e.target.closest("[data-deal]");
+if(dd){const i=dd.dataset.deal,q=+$("#dq"+i).textContent;put("d"+i,D[i][0],"Deal",D[i][2],q,dd);$("#dq"+i).textContent=1}
+const qb=e.target.closest("[data-dq]");
+if(qb){const [i,s]=qb.dataset.dq.split(",");const el=$("#dq"+i);el.textContent=Math.max(1,+el.textContent+ +s)}
+});
+/* deals */
+$("#dgrid").innerHTML=D.map((x,i)=>`<article class="card deal rv" style="transition-delay:${(i%4)*.08}s"><span class="code">${x[0]}</span><ul>${x[1].split("|").map(t=>`<li>${t}</li>`).join("")}</ul><span class="price" style="font-size:28px">${fmt(x[2])}</span><div class="qty"><button data-dq="${i},-1" aria-label="Less">−</button><b id="dq${i}">1</b><button data-dq="${i},1" aria-label="More">+</button></div><button class="add" data-deal="${i}">Order This Deal</button></article>`).join("");
+document.querySelectorAll(".deal").forEach(e=>io.observe(e));
+/* cart */
+function put(key,name,det,price,qty,from){
+const f=cart.find(c=>c.key==key);f?f.q+=qty:cart.push({key,name,det,price,q:qty});
+setOrderStatus("");
+fly(from);drawCart();toast("Added: "+name);
+const b=$("#cartbtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+function fly(from){if(!from||!from.getBoundingClientRect)return;const a=from.getBoundingClientRect(),t=$("#cartbtn").getBoundingClientRect(),dot=document.createElement("div");dot.className="dot";dot.style.left=a.left+a.width/2+"px";dot.style.top=a.top+"px";document.body.appendChild(dot);
+const an=dot.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${t.left-a.left-a.width/2+20}px,${t.top-a.top}px) scale(.3)`,opacity:.4}],{duration:700,easing:"cubic-bezier(.5,-.3,.8,.5)"});an.onfinish=()=>dot.remove()}
+function sub(){return cart.reduce((s,c)=>s+c.price*c.q,0)}
+function drawCart(){
+$("#cnt").textContent=cart.reduce((s,c)=>s+c.q,0);
+$("#items").innerHTML=cart.length?cart.map(c=>`<div class="ci" data-k="${c.key}"><div><b>${c.name}</b><br><small style="color:var(--mute)">${c.det} · ${fmt(c.price)} each</small></div><b>${fmt(c.price*c.q)}</b><div class="qty"><button data-cq="${c.key},-1" aria-label="Less">−</button><b>${c.q}</b><button data-cq="${c.key},1" aria-label="More">+</button></div><button class="chip" data-rm="${c.key}" style="justify-self:end;padding:4px 10px">Remove</button></div>`).join(""):`<p class="empty">Your cart is empty. Add something tasty from the menu.</p>`;
+const del=$("#mode").value=="Delivery"?CONFIG.deliveryCharge:0;
+$("#sum").innerHTML=cart.length?`<div class="tot"><span>Subtotal</span><span>${fmt(sub())}</span></div><div class="tot"><span>Delivery charge</span><span>${fmt(del)}</span></div><div class="tot g"><span>Total</span><span>${fmt(sub()+del)}</span></div>`:"";
+$("#form").style.display=cart.length?"block":"none";
+setOrderStatus(orderStatus)}
+document.addEventListener("click",e=>{
+const q=e.target.closest("[data-cq]");if(q){const [k,s]=q.dataset.cq.split(",");const c=cart.find(x=>x.key==k);c.q+=+s;if(c.q<1)c.q=1;drawCart()}
+const r=e.target.closest("[data-rm]");if(r){const row=r.closest(".ci");row.classList.add("out");setTimeout(()=>{cart=cart.filter(x=>x.key!=r.dataset.rm);if(!cart.length)setOrderStatus("");drawCart()},280)}});
+const open=v=>{$("#dr").classList.toggle("on",v);$("#ov").classList.toggle("on",v)};
+$("#cartbtn").onclick=()=>open(true);$("#x").onclick=$("#ov").onclick=()=>open(false);
+$("#mode").onchange=()=>{$("#ad").style.display=$("#mode").value=="Delivery"?"block":"none";drawCart()};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+const topdown=$("#topdown");
+const updateTopButton=()=>topdown.classList.toggle("show",window.scrollY>300);
+window.addEventListener("scroll",updateTopButton,{passive:true});
+topdown.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+updateTopButton();
+function saveOrders(){
+try{localStorage.setItem("crunchOrders",JSON.stringify(orders))}catch(e){}
+renderOrders();
+}
+function escapeHtml(v){
+return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c]);
+}
+function renderOrders(){
+const list=$("#orderList");
+if(!list)return;
+if(!orders.length){list.innerHTML=`<p class="empty">No orders have been submitted yet.</p>`;return}
+list.innerHTML=orders.slice().reverse().map(o=>`
+<article class="order-card ${o.status=="received"?"received":""}">
+<div class="order-head"><div><b>${escapeHtml(o.id)}</b><br><small style="color:var(--mute)">${escapeHtml(o.createdAt)}</small></div><span class="order-status-tag">${o.status=="received"?"Received":"Pending"}</span></div>
+<pre>${escapeHtml(o.message)}</pre>
+<div class="order-actions">
+${o.status=="pending"?`<button class="order-confirm" type="button" data-confirm-order="${escapeHtml(o.id)}">Mark received</button>`:""}
+<button class="order-delete" type="button" data-delete-order="${escapeHtml(o.id)}">Delete</button>
+</div>
+</article>`).join("");
+}
+document.addEventListener("click",e=>{
+const confirm=e.target.closest("[data-confirm-order]");
+if(confirm){
+const order=orders.find(o=>o.id==confirm.dataset.confirmOrder);
+if(order){order.status="received";saveOrders();drawCart();toast("Order marked received")}
+}
+const remove=e.target.closest("[data-delete-order]");
+if(remove){
+orders=orders.filter(o=>o.id!=remove.dataset.deleteOrder);
+saveOrders();
+toast("Order deleted");
+}
+});
+$("#send").onclick=()=>{
+const nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),del=$("#mode").value=="Delivery",ad=$("#ad").value.trim();
+if(!nm||!ph||(del&&!ad)){toast("Add your name, phone"+(del?" and address":""));$("#form").classList.remove("shake");void $("#form").offsetWidth;$("#form").classList.add("shake");return}
+const dc=del?CONFIG.deliveryCharge:0;
+let m="*New order: Crunch Roll and Pizza*\n\n"+cart.map(c=>`• ${c.q} × ${c.name}${c.det&&c.det!="Deal"?" ("+c.det+")":c.det?" (Deal)":""} — ${fmt(c.price)} each = ${fmt(c.price*c.q)}`).join("\n");
+m+=`\n\nSubtotal: ${fmt(sub())}\nDelivery charge: ${fmt(dc)}\n*Total: ${fmt(sub()+dc)}*\n\nName: ${nm}\nPhone: ${ph}\nType: ${$("#mode").value}`+(del?"\nAddress: "+ad:"")+($("#nt").value.trim()?"\nNotes: "+$("#nt").value.trim():"");
+const order={id:"CR-"+Date.now(),createdAt:new Date().toLocaleString(),status:"pending",message:m};
+orders.push(order);
+saveOrders();
+window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(m),"_blank");
+setOrderStatus("pending");
+toast("Order sent — status: Pending")};
+renderMenu();drawCart();renderOrders();
+</script>
+</body>
+</html>
